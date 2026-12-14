@@ -26,6 +26,7 @@ npx skills add ggx071629-sys/skill-bazaar --skill <skill-name>
 
 ```text
 skill-bazaar/
+  LICENSE
   README.md
   agent-phase-plans/
     SKILL.md
@@ -58,3 +59,7 @@ skill-bazaar/
 进这个仓库的技能要能单独安装、交给 Agent 就能执行完整任务，并且结果可核对、结论可追溯到证据。
 
 往这里加技能：在根目录建文件夹，补一行到上面的表，开 Pull Request。
+
+## 开源协议
+
+本仓库及全部技能采用 [MIT 许可证](./LICENSE)，允许商用、修改和再分发。分发副本或其中的实质性部分时，请保留版权声明和许可声明。每个技能目录都附有完整的 `LICENSE`，方便单独安装和分享。
