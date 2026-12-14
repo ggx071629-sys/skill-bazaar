@@ -1,6 +1,7 @@
 ---
 name: project-governance
 description: Set up, audit, or improve the practices a team uses to maintain a project. Use when taking over a repository, establishing shared standards across projects, or reviewing how a project handles version control, documentation, temporary files, testing, and releases. Skip routine feature work, individual commits, and standalone documentation edits.
+license: MIT
 ---
 
 # Project governance
