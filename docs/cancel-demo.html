@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cancel regression · Skill Bazaar</title>
+<style>
+  * { box-sizing: border-box; }
+  body { display: grid; min-height: 100svh; margin: 0; place-content: center; background: #102134; color: #172534; font: 16px system-ui, sans-serif; }
+  main { width: min(304px, 92vw); }
+  h1 { color: #8ce3d0; font: 15px monospace; margin-bottom: 16px; }
+  section { background: white; padding: 18px; border-radius: 12px; }
+  label { color: #4e5f73; font-size: 15px; }
+  input { display: block; width: 100%; margin: 8px 0 12px; padding: 7px 9px; border: 1px solid #98aabb; border-radius: 6px; color: inherit; font: 600 21px system-ui; }
+  input:read-only { border-color: transparent; padding-left: 0; }
+  div { text-align: right; }
+  button { background: #096953; border: 1px solid #096953; border-radius: 7px; padding: 7px 14px; font: 500 15px system-ui; color: white; }
+  #cancel { background: white; border-color: #abbac5; color: inherit; margin-right: 6px; }
+</style>
+<main>
+  <h1>Skill Bazaar · Local demo</h1>
+  <section>
+    <label for="name">Workspace name</label>
+    <input id="name" value="North" readonly>
+    <div>
+      <button id="edit">Edit</button>
+      <button id="cancel" hidden>Cancel</button>
+      <button id="save" hidden>Save</button>
+    </div>
+  </section>
+</main>
+<script>
+  const field = document.querySelector('#name')
+  const edit = document.querySelector('#edit')
+  const cancel = document.querySelector('#cancel')
+  const save = document.querySelector('#save')
+
+  function setEditing(editing) {
+    field.readOnly = !editing
+    edit.hidden = editing
+    cancel.hidden = save.hidden = !editing
+    if (editing) field.focus()
+  }
+
+  edit.onclick = () => setEditing(true)
+  // Deliberate regression for the exercise. Cancel should restore the original name.
+  cancel.onclick = () => setEditing(false)
+  save.onclick = () => setEditing(false)
+</script>
+</html>

@@ -1,65 +1,53 @@
-# skill-bazaar
+# Skill Bazaar
 
-这个仓库用来发现、分享、安装和管理可复用的 Agent Skills。
+**中文** · [English](./README.en.md)
 
-根目录里每个文件夹是一支技能：目录名就是安装名，自带 `SKILL.md`，和其他技能互不依赖。打开这个仓库时，当前公开的是：
+[![GitHub stars](https://img.shields.io/github/stars/ggx071629-sys/skill-bazaar?style=flat&color=e6ad35)](https://github.com/ggx071629-sys/skill-bazaar/stargazers)
+[![7 skills](https://img.shields.io/badge/skills-7-0d7664)](https://github.com/ggx071629-sys/skill-bazaar)
+[![MIT](https://img.shields.io/badge/license-MIT-3864a6)](./LICENSE)
 
-| 目录 | 做什么 |
-| --- | --- |
-| [project-governance](./project-governance) | Set up or audit project maintenance practices and fix gaps in version control, documentation, testing, and releases. |
-| [project-integrity-audit](./project-integrity-audit) | 对软件项目做证据驱动的完整性摸底，给出覆盖账本、finding 与 Scorecard。 |
-| [tech-stack-selection](./tech-stack-selection) | 收敛主要技术路线，解释取舍，并维护已选、建议、待定与备选决策记录。 |
-| [product-decision-sync](./product-decision-sync) | 同步已确认的产品决定，检查关联页面、状态、规则和文档中的连带变化。 |
-| [workflow-change-diagnosis](./workflow-change-diagnosis) | 对照真实前后版本与执行证据，区分工作流规则、实际执行和验收判断的问题。 |
-| [ui-branch-regression](./ui-branch-regression) | 在实际界面走查页面状态和操作分支，核对输入校验、取消返回及修复结果。 |
-| [agent-phase-plans](./agent-phase-plans) | 生成并维护主计划、阶段分计划和历史归档，保持当前任务与进度一致。 |
+给 Codex、Claude Code 和 Cursor 等编程助手的 7 个独立技能。接手旧项目、做技术选型、排查回归时，让助手交代清楚查了什么、证据在哪、还有什么没验证。
 
-从本仓库按名安装：
+## 先试一个只读检查
+
+在目标项目目录运行以下命令，按提示选择你的编程助手。[安装工具](https://github.com/vercel-labs/skills#install-a-skill)需要 Node.js 22.20 或更高版本。
 
 ```bash
-npx skills add ggx071629-sys/skill-bazaar --skill <skill-name>
+npx skills add ggx071629-sys/skill-bazaar --skill project-governance
 ```
 
-`<skill-name>` 换成上表目录名。装下来之后，怎么触发、怎么跑、有什么限制，以该目录里的 `SKILL.md` 为准。
+安装后，在 Codex 对话里输入：
 
-仓库现在是这样放的：
+> 用 $project-governance 只读检查这个仓库。新同事明天要接手，哪些文件可能拉不下来？按风险排序，给出路径和核查依据，不修改文件。
 
-```text
-skill-bazaar/
-  LICENSE
-  README.md
-  agent-phase-plans/
-    SKILL.md
-    agents/openai.yaml
-  product-decision-sync/
-    SKILL.md
-    agents/openai.yaml
-    references/cases.md
-  tech-stack-selection/
-    SKILL.md
-    agents/openai.yaml
-  project-governance/
-    SKILL.md
-    agents/openai.yaml
-  project-integrity-audit/
-    SKILL.md
-    references/
-  workflow-change-diagnosis/
-    SKILL.md
-    agents/openai.yaml
-    references/cases.md
-  ui-branch-regression/
-    SKILL.md
-    agents/openai.yaml
-    references/cases.md
-```
+想先浏览再选？运行 `npx skills add ggx071629-sys/skill-bazaar`。默认安装到当前项目，加 `-g` 可跨项目使用。其他助手可按各自的方式选择技能。
 
-以后新技能同样落在根目录，一个目录一支。必有 `SKILL.md`；细则放 `references/`，辅助命令放 `scripts/`，都按需要再加。
+## 取消编辑后，旧值回来了吗？
 
-进这个仓库的技能要能单独安装、交给 Agent 就能执行完整任务，并且结果可核对、结论可追溯到证据。
+在这个故意保留缺陷的本地演示页中，约定取消后恢复原名。按照 [UI 分支回归](./ui-branch-regression/README.md) 的步骤在 Chrome 实际操作，编辑框确实关闭了，名称却从 `North` 变成了 `Orbit`。
 
-往这里加技能：在根目录建文件夹，补一行到上面的表，开 Pull Request。
+![本地 Chrome 演示。原名 North，改为 Orbit，取消后仍显示 Orbit。](./docs/assets/cancel-regression.png)
 
-## 开源协议
+**取消分支失败。** 演示页没有连接后端。[下载演示页，在浏览器里复现](./docs/cancel-demo.html)
 
-本仓库及全部技能采用 [MIT 许可证](./LICENSE)，允许商用、修改和再分发。分发副本或其中的实质性部分时，请保留版权声明和许可声明。每个技能目录都附有完整的 `LICENSE`，方便单独安装和分享。
+## 按任务选择技能
+
+点任务名称查看单独安装命令、示例提问和预期结果。
+
+| 任务与技能 | 你会拿到什么 |
+| --- | --- |
+| [接手仓库，检查交接风险](./project-governance/README.md) | Git、文档、测试和发布等维护风险与处理顺序 |
+| [审计项目，找出未覆盖的地方](./project-integrity-audit/README.md) | 只读审计报告，区分已查、未查和残留风险 |
+| [决定首版技术路线](./tech-stack-selection/README.md) | 方案取舍、已定事项和待验证问题 |
+| [把已确认的需求拆成多阶段任务](./agent-phase-plans/README.md) | 主计划、分阶段清单和下一次接手的位置 |
+| [同步一项产品决定](./product-decision-sync/README.md) | 受影响的页面说明、状态规则和待确认例外 |
+| [查明改流程后为什么漏检](./workflow-change-diagnosis/README.md) | 前后版本对照、执行证据和验证建议 |
+| [验证表单、取消、返回等操作](./ui-branch-regression/README.md) | 实际操作路径、预期与观察结果、受阻项 |
+
+## 贡献与许可
+
+新增技能时，在根目录创建同名文件夹，放入 `SKILL.md` 和 [LICENSE](./LICENSE)，按需添加 `references/`、`scripts/` 或 `agents/openai.yaml`。确保能单独安装，补上中英文示例和两份首页的入口，更新技能数量后提交 Pull Request。
+
+全仓库采用 [MIT 许可证](./LICENSE)，允许商用、修改和再分发。分发副本或实质性部分时须保留版权和许可声明。
+
+如果某个技能帮你发现了问题，欢迎在 [GitHub 仓库](https://github.com/ggx071629-sys/skill-bazaar) 右上角点 **Star**，方便下次找回来。
