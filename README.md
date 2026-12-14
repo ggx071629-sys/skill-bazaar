@@ -6,6 +6,7 @@
 
 | 目录 | 做什么 |
 | --- | --- |
+| [project-governance](./project-governance) | Set up or audit project maintenance practices and fix gaps in version control, documentation, testing, and releases. |
 | [project-integrity-audit](./project-integrity-audit) | 对软件项目做证据驱动的完整性摸底，给出覆盖账本、finding 与 Scorecard。 |
 | [tech-stack-selection](./tech-stack-selection) | 收敛主要技术路线，解释取舍，并维护已选、建议、待定与备选决策记录。 |
 | [product-decision-sync](./product-decision-sync) | 同步已确认的产品决定，检查关联页面、状态、规则和文档中的连带变化。 |
@@ -34,6 +35,9 @@ skill-bazaar/
     agents/openai.yaml
     references/cases.md
   tech-stack-selection/
+    SKILL.md
+    agents/openai.yaml
+  project-governance/
     SKILL.md
     agents/openai.yaml
   project-integrity-audit/
