@@ -1,4 +1,4 @@
 interface:
   display_name: "Project Governance"
   short_description: "Set up a project, review a handoff, or fix a maintenance gap"
-  default_prompt: "Use $project-governance for a read-only handoff review. Look for missing inputs, required tests that aren't running, and risky ignore or retention rules. Rank the risks and give evidence and a recommended fix for each."
+  default_prompt: "Use $project-governance for a read-only handoff review. Check for missing inputs, recovery gaps, required tests that aren't running, and risky ignore or retention rules. Rank the risks and give evidence and a recommended fix for each."

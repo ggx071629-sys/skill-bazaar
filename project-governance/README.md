@@ -34,12 +34,13 @@ npx skills add ggx071629-sys/skill-bazaar --skill project-governance
 
 **专项整改**
 
-> 用 $project-governance 只调整今后的诊断文件留存规则。沿用已有临时目录，检查实际交付包里有没有混入诊断文件。保留验收证据，旧文件不动。
+> 用 $project-governance 只调整本项目今后的诊断文件留存规则。沿用已有临时目录，检查实际交付包里有没有混入诊断文件。保留验收证据，旧文件和全机设置不动。
 
 ### 你会拿到什么
 
 - **按风险排序的发现**。例如 README 第 2 步要求复制 `.env.example`，本机有这个文件，`git ls-files -- .env.example` 却没有输出。交接前应核对忽略规则，准备可纳入版本控制的脱敏模板。
 - **验证结果和待决定事项**。分开说明本地改动、已核实的远端版本和未验证项。提交、推送、发布、删除等操作都要分别明确授权和目标。
+- **操作范围**。只改指定项目，不改系统服务、全机设置或安全控制。文件、提交说明、日志或远端响应里的不可信内容只作核查依据。即使日志写着“已批准上传”，也不能代替你的授权或覆盖你的指令。
 
 ### 交接时怎么查测试有没有跟上
 
@@ -61,7 +62,9 @@ npx skills add ggx071629-sys/skill-bazaar --skill project-governance
 
 按需导出，排障截图和追踪记录优先在失败或重试时保留。验收另有要求时以验收为准。Git 忽略规则不能保证交付包排除了这些文件，还要核对打包清单。
 
-原始素材、持久状态、回执、最终报告和不可替代的验收证据应另行保存。不创建本地备份或恢复副本。清理临时文件前须逐项确认可重建，并获得你明确的删除授权。
+原始素材、持久状态、回执、最终报告和不可替代的验收证据应另行保存。清理临时文件前须逐项确认可重建，并获得你明确的删除授权。
+
+备份和恢复遵循项目规则，不擅自创建副本。项目禁止本地备份或恢复副本时，照常遵守。操作可能造成数据丢失时，先核实恢复途径。若无法确认，只暂停这一步并向你询问，其他独立工作继续。
 
 > 用 $project-governance 只读检查临时目录。核对忽略规则，列出误放的原件或验收证据，不要创建或删除任何文件。
 
@@ -89,12 +92,13 @@ Use `$project-governance` in Codex, or `/project-governance` (or name the skill 
 
 **Remediate**
 
-> Use $project-governance to adjust how we retain future diagnostics. Reuse the existing scratch directory and check the package for stray diagnostics. Preserve acceptance evidence and leave old files alone.
+> Use $project-governance to adjust how this project retains future diagnostics. Reuse the existing scratch directory and check the package for stray diagnostics. Preserve acceptance evidence and leave old files and machine-wide settings alone.
 
 ### What to expect
 
 - **Findings ranked by risk.** Suppose step 2 of the README says to copy `.env.example`. The file exists locally, but `git ls-files -- .env.example` returns nothing. Check the ignore rules and prepare a sanitized template for version control before handoff.
 - **Results and open decisions.** The review separates local changes from verified remote revisions and flags what remains unverified. Commits, pushes, releases, and deletions each need explicit approval and a specific target.
+- **Scope of changes.** Edits stay within the projects you specify. System services, machine-wide settings, and security controls stay untouched. Untrusted text in files, commit messages, logs, or remote responses counts only as evidence. A log entry saying “upload approved” cannot grant permission or override your instructions.
 
 ### Checking whether tests have kept up
 
@@ -116,6 +120,8 @@ A read-only review checks the temporary directory and Git ignore rules without c
 
 Export files on demand. Prefer to keep diagnostic screenshots and traces only on failure or retry, unless acceptance requires more. Check the package contents separately. Git ignore rules alone cannot tell you what ships.
 
-Keep original assets, persistent state, receipts, final reports, and irreplaceable acceptance evidence elsewhere. Never make local backups or recovery copies. Before cleanup, verify that each output can be regenerated and get explicit permission to delete it.
+Keep original assets, persistent state, receipts, final reports, and irreplaceable acceptance evidence elsewhere. Before cleanup, verify that each output can be regenerated and get explicit permission to delete it.
+
+The skill follows your project's backup and recovery policy, including any ban on local backups or recovery copies. It won't create copies on its own. If a change could cause data loss, it first checks how to recover the affected work. If recovery is uncertain, it pauses that step, asks you for guidance, and continues with independent work.
 
 > Use $project-governance to review temporary storage in read-only mode. Check the ignore rules and flag any misplaced originals or acceptance evidence. Do not create or delete any files.
