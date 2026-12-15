@@ -76,9 +76,13 @@ Skills ship as source, with no build or separate version number. Identify revisi
 
 ## 发布后检查 · After a push
 
-获准推送前，用上面的 `git ls-remote` 记录远端 `refs/heads/main` 的 SHA。推送成功后，在发布提交上运行[发布检查](./scripts/check_release.rb)。把 `BASE_SHA` 换成刚记录的值，一次推送多条提交也用同一个起点。
+[GitHub Actions](./.github/workflows/checks.yml) 在每次分支推送时检查仓库，技能有变动时再核对发现结果。推送到本仓库的 `main` 后，按提交号查看发布检查日志。下表的退出码 2 在 Actions 中显示为警告，版本或安装错误会让检查失败。
 
-Before an authorized push, record the SHA of `refs/heads/main` from the live query above. After the push, run the [release check](./scripts/check_release.rb) at the published commit. Replace `BASE_SHA` with that recorded SHA, even if the push included several commits.
+[GitHub Actions](./.github/workflows/checks.yml) checks the repository on each branch push and runs discovery when skills change. After pushing to this repository's `main`, review the release logs for that commit. Actions reports exit code 2 below as a warning. Revision or installation errors fail the check.
+
+获准推送前，用上面的 `git ls-remote` 记录远端 `refs/heads/main` 的完整 SHA。若自动检查未运行，可在 Actions 选择 `main` 并填入这个 `base_sha`，或在发布提交上运行[本地检查](./scripts/check_release.rb)。把 `BASE_SHA` 换成该值，覆盖整次推送。
+
+Before an authorized push, record the full SHA of `refs/heads/main` from the live query above. If the workflow did not run, select `main` in Actions and supply that SHA as `base_sha`, or run the [local check](./scripts/check_release.rb) at the published commit. Replace `BASE_SHA` with the recorded SHA to cover the entire push.
 
 ```sh
 ruby scripts/check_release.rb BASE_SHA

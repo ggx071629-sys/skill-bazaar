@@ -1,0 +1,70 @@
+name: Skill Bazaar checks
+
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+    inputs:
+      base_sha:
+        description: Full main SHA before the release to verify
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event.deleted != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      BASE_SHA: ${{ inputs.base_sha || github.event.before }}
+      DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check repository and detect skill changes
+        id: changes
+        shell: bash
+        run: |
+          ruby scripts/check.rb
+          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          if [[ "$BASE_SHA" == 0000000000000000000000000000000000000000 ]]; then
+            echo "skills=true" >> "$GITHUB_OUTPUT"
+          else
+            git diff --check "$BASE_SHA" HEAD
+            ruby -r ./scripts/check_release -e '
+              base = ENV.fetch("BASE_SHA")
+              changed = changed_skills(base, "HEAD").any? || skills_at(base) != skills_at("HEAD")
+              puts "skills=#{changed}"
+            ' >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.changes.outputs.skills == 'true'
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Check skill discovery
+        if: steps.changes.outputs.skills == 'true'
+        run: npx --yes skills@1.11.0 add . --list
+
+      - name: Verify published main, installed files and Skills.sh
+        if: >-
+          github.repository == 'ggx071629-sys/skill-bazaar' &&
+          github.ref == 'refs/heads/main' &&
+          env.BASE_SHA != '0000000000000000000000000000000000000000'
+        shell: bash
+        run: |
+          status=0
+          ruby scripts/check_release.rb "$BASE_SHA" || status=$?
+          if [[ "$status" == 2 ]]; then
+            echo "::warning::GitHub is published. Check the Skills.sh results above for pending or unverified listings."
+          else
+            exit "$status"
+          fi
