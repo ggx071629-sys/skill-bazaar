@@ -2,23 +2,29 @@
 
 [中文](./README.md) · **English**
 
-[![GitHub stars](https://img.shields.io/github/stars/ggx071629-sys/skill-bazaar?style=flat&color=e6ad35)](https://github.com/ggx071629-sys/skill-bazaar/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/ggx071629-sys/skill-bazaar?style=flat&color=e6ad35)](https://github.com/ggx071629-sys/skill-bazaar)
 [![7 skills](https://img.shields.io/badge/skills-7-0d7664)](https://github.com/ggx071629-sys/skill-bazaar)
 [![MIT](https://img.shields.io/badge/license-MIT-3864a6)](./LICENSE)
 
 Seven independent engineering skills for Codex, Claude Code, Cursor and other coding agents. Use them to take over a repository, choose a stack or investigate a regression. Each one asks the agent to show its evidence and flag what it couldn't verify.
 
-## Start with a read-only review
+## Try Project Governance
 
-Run this in your project and select your agent when prompted. The [Skills CLI](https://github.com/vercel-labs/skills#install-a-skill) requires Node.js 22.20 or later.
+Run this in your project and select your agent when prompted. The [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add) requires Node.js 22.20 or later.
 
 ```bash
 npx skills add ggx071629-sys/skill-bazaar --skill project-governance
 ```
 
-Then ask Codex:
+Start with a read-only handoff review in Codex.
 
-> Use $project-governance for a read-only handoff review. A teammate clones this repo tomorrow. What might be missing? Rank the risks and cite paths and evidence. Leave all files untouched.
+> Use $project-governance for a read-only handoff review of this repo. If a new teammate clones it tomorrow and follows the setup docs, what files or steps might fail? Rank the risks, cite exact file paths and Git evidence, and do not modify any files.
+
+You can also ask for setup or a specific fix.
+
+> Use $project-governance to document how to run and verify this new project with the tools already in place.
+
+> Use $project-governance to keep scratch files out of the package. Preserve required assets and sanitized examples. Limit the fix to packaging.
 
 To choose from the full collection, run `npx skills add ggx071629-sys/skill-bazaar`. Installation defaults to the current project. Add `-g` to install across projects. In other agents, use their skill picker or invocation syntax.
 
@@ -36,7 +42,7 @@ Each guide includes an install command, a prompt and an example of what to expec
 
 | Task and skill | What you get |
 | --- | --- |
-| [Take over a repository](./project-governance/README.md) | Ranked risks across Git, docs, tests and releases |
+| [Project Governance `project-governance`](./project-governance/README.md) | Guidance on file locations and checks, a read-only review of missing inputs and local changes by default, or fixes you authorize |
 | [Audit project integrity](./project-integrity-audit/README.md) | A read-only account of coverage, blind spots and remaining risks |
 | [Choose a stack for v1](./tech-stack-selection/README.md) | Trade-offs, confirmed decisions and open questions |
 | [Split an approved spec into phases](./agent-phase-plans/README.md) | A master plan, phase checklists and a handoff point |

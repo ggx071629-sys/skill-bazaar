@@ -2,23 +2,29 @@
 
 **中文** · [English](./README.en.md)
 
-[![GitHub stars](https://img.shields.io/github/stars/ggx071629-sys/skill-bazaar?style=flat&color=e6ad35)](https://github.com/ggx071629-sys/skill-bazaar/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/ggx071629-sys/skill-bazaar?style=flat&color=e6ad35)](https://github.com/ggx071629-sys/skill-bazaar)
 [![7 skills](https://img.shields.io/badge/skills-7-0d7664)](https://github.com/ggx071629-sys/skill-bazaar)
 [![MIT](https://img.shields.io/badge/license-MIT-3864a6)](./LICENSE)
 
 给 Codex、Claude Code 和 Cursor 等编程助手的 7 个独立技能。接手旧项目、做技术选型、排查回归时，让助手交代清楚查了什么、证据在哪、还有什么没验证。
 
-## 先试一个只读检查
+## 项目治理示例
 
-在目标项目目录运行以下命令，按提示选择你的编程助手。[安装工具](https://github.com/vercel-labs/skills#install-a-skill)需要 Node.js 22.20 或更高版本。
+在目标项目目录运行以下命令，按提示选择你的编程助手。[安装工具](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add)需要 Node.js 22.20 或更高版本。
 
 ```bash
 npx skills add ggx071629-sys/skill-bazaar --skill project-governance
 ```
 
-安装后，在 Codex 对话里输入：
+安装后，可以先用 Codex 做一次只读交接检查。
 
-> 用 $project-governance 只读检查这个仓库。新同事明天要接手，哪些文件可能拉不下来？按风险排序，给出路径和核查依据，不修改文件。
+> 用 $project-governance 只读检查一下当前仓库。假如新同事明天刚 clone 下来，按现有文档启动项目可能会缺哪些文件或卡在哪一步？按风险高低排序，给出具体文件路径和核查依据，不要修改任何文件。
+
+也可以明确要求初始化或专项整改。
+
+> 用 $project-governance 为新项目补上运行和验证说明，沿用现有工具。
+
+> 用 $project-governance 只修复打包时混入临时文件的问题，保留必要资源和脱敏示例。
 
 想先浏览再选？运行 `npx skills add ggx071629-sys/skill-bazaar`。默认安装到当前项目，加 `-g` 可跨项目使用。其他助手可按各自的方式选择技能。
 
@@ -36,7 +42,7 @@ npx skills add ggx071629-sys/skill-bazaar --skill project-governance
 
 | 任务与技能 | 你会拿到什么 |
 | --- | --- |
-| [接手仓库，检查交接风险](./project-governance/README.md) | Git、文档、测试和发布等维护风险与处理顺序 |
+| [项目治理 `project-governance`](./project-governance/README.md) | 明确文件去向和验证方法，默认只读排查克隆后缺失的输入和仅存本机的改动，按授权修复具体问题 |
 | [审计项目，找出未覆盖的地方](./project-integrity-audit/README.md) | 只读审计报告，区分已查、未查和残留风险 |
 | [决定首版技术路线](./tech-stack-selection/README.md) | 方案取舍、已定事项和待验证问题 |
 | [把已确认的需求拆成多阶段任务](./agent-phase-plans/README.md) | 主计划、分阶段清单和下一次接手的位置 |

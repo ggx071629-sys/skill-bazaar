@@ -1,61 +1,70 @@
 ---
 name: project-governance
-description: Set up, audit, or improve the practices a team uses to maintain a project. Use when taking over a repository, establishing shared standards across projects, or reviewing how a project handles version control, documentation, temporary files, testing, and releases. Skip routine feature work, individual commits, and standalone documentation edits.
+description: Set up maintenance practices for a new project, audit a repository before handoff, or fix a specific gap in how a team manages files, tests, or releases. Skip routine feature work, individual commits, and standalone copy edits.
 license: MIT
 ---
 
-# Project governance
+# Project Governance
 
-Make day-to-day maintenance easy to follow from the repository itself. A contributor should be able to find the rules, run the checks, and understand the results without loading this skill.
+Help the next contributor find where work belongs, how to verify it, and which decisions need approval. Use the project's existing terminology and tools.
 
-## Choose a mode
+## Choose the task
 
-- **Audit** when the user asks for a review, assessment, or plan, or invokes the skill without specifying an action. This is the default. Keep the audit read-only. Report in chat unless the user requests a file, in which case write only that report. Use `git --no-optional-locks status --short --branch`. Leave the index and refs untouched. Skip dependency installation and any checks that would write caches or build artifacts.
-- **Set up** when the user wants to establish maintenance practices for a new project. Take stock of what exists and add only what the project needs. Initialize Git only if the user requested local version control, the project boundary is clear, and no other repository already manages the directory. Preserve existing configuration, files, and history.
-- **Remediate** when the user asks for fixes, including a combined audit and cleanup. Confirm each gap, make the smallest authorized change, and verify the result. If the user wants to approve a plan first, stop after presenting it. On repeat runs, leave working practices alone.
+Choose a mode from the action requested. Stay within the named topics and directories. Cover all five areas only for a full governance request. A coverage audit, disk inventory, or historical cleanup is a separate task.
 
-Stay within the requested directories and topics. Cover all ten areas for a full review. Keep the project's naming conventions, hosting provider, and build tools unless the user asks to change them.
+- **Audit** by default, including a bare invocation, a handoff review, or a request for a plan. Report in chat. If the user explicitly requests a file, write only that report. Otherwise leave all files untouched. Never change the index or refs during an audit. Skip installs and commands that write caches or build outputs. Stop after the plan if the user wants to review it first.
+- **Set up** the minimum a new contributor needs to start and check their work. Initialize Git only on explicit request, at a confirmed root outside any managing repository.
+- **Remediate** confirmed gaps within the approved scope. Verify each fix. On repeat runs, leave effective guidance and configuration alone. A successful run can change nothing.
 
-## Establish scope and protect existing work
+For a one-off script, a command and an expected result in chat may suffice. For ongoing work, cover dependencies, testing, and delivery. Across projects, trace shared code and concurrent changes only as far as the task requires.
 
-1. Read the applicable `AGENTS.md` files, project overview, and contribution guidelines. Identify repository roots, parent and nested repositories, worktrees, submodules, and package boundaries. Distinguish a monorepo from a workspace with independent repositories.
-2. For each repository, record the branch, HEAD, staged and unstaged changes, and untracked files. Distinguish a repository with no commits from a directory outside version control. Start with filenames and configuration. Consult source files, manifests, scripts, CI, and existing artifacts as needed.
-3. Preserve other contributors' work. Never stage, discard, or revert their changes automatically. If ownership is unclear or edits conflict, pause only the affected operation and explain what needs a decision.
-4. Do not create local backups, backup archives, or recovery copies. Identify which revisions you can confirm are on the remote. Explain what a fresh clone would miss, including unpushed commits, working tree changes, ignored or untracked files, and assets stored elsewhere. Local remote-tracking refs can be stale.
-5. Check for explicit authorization and a specific target before creating a remote repository, changing remote settings or visibility, pushing, uploading, submitting for review, publishing, deleting existing data, or rewriting history. A general request to improve governance grants none of these permissions. List unauthorized actions as pending. Never force-push or use destructive cleanup commands to resolve uncertainty.
+## Protect the work in every mode
 
-## Review the ten maintenance areas
+Read applicable project rules, the current entry point, and relevant configuration first. Identify parent and nested repositories, worktrees, submodules, and package boundaries. Distinguish independent repositories from packages in one repository. In each affected repository, start with `git --no-optional-locks status --short --branch`. Check HEAD, staged and unstaged changes, and untracked files. Distinguish an unborn branch from a directory outside Git.
 
-| Area | What to check and document |
-| --- | --- |
-| Git | Confirm repository boundaries, the default branch, working tree state, and commit conventions. Explain how to check the starting state, review a focused diff, verify changes, commit selected files, and undo a change without rewriting history. |
-| GitHub | Distinguish the configured remote from the repository it points to. Check visibility and compare branch tips through a trusted read-only interface when in scope. Recommend private visibility for new repositories. Report missing remotes or access limits explicitly. |
-| Documentation | Use the existing entry point. A README may be enough for a small project. Specify which changes require documentation updates, when to archive completed plans, and how to verify incoming links. Preserve historical evidence and distinguish plans, verified results, and releases. |
-| Temporary files | Check where reproducible scratch files belong, how to regenerate them, and who may remove them and when. Flag any originals, receipts, final reports, or unique evidence stored there. |
-| Ignore rules | Check build outputs, dependencies, caches, private settings, and examples intended for version control. Run `git check-ignore -v --no-index -- PATH` to identify the matching rule and `git ls-files -- PATH` to check whether Git tracks the file. Adding an ignore rule leaves the index and history intact. |
-| Sensitive information | Check how the project separates private settings, examples, credentials, and logs. Report affected locations and risks without exposing secrets, tokens, or credentials embedded in URLs. If you suspect a leak, stop further distribution and recommend investigation and credential rotation. |
-| Dependencies and environment | Compare manifests, lockfiles, runtime declarations, and CI against the documented setup and startup steps. Reuse the package manager and respect the project's lockfile policy for libraries or applications. Avoid unrelated upgrades and unnecessary dependencies. |
-| Testing and acceptance | Identify the actual commands for focused tests, full suites, and release checks. Match coverage to risk. For documentation alone, review content, links, and diffs. For broad changes, run focused checks before the full suite. Preserve required checks and report automation, human review, device tests, and external platform results separately. |
-| Builds and releases | Locate the version source, build commands, artifact destinations, release permissions, and rollback procedure. Distinguish a local build from a push or a published release. Inspect scripts for deployment side effects before running them. |
-| Agent instructions | In the applicable `AGENTS.md`, describe how to start work, update related docs, run checks, handle commits and permissions, and report results. Include the rules against local backups, the duty to preserve existing edits, and the need for authorization before remote changes. Link to existing rules where possible and retain project-specific requirements. |
+Preserve existing work, including concurrent edits. Never stage or discard someone else's changes. If ownership is unclear, pause only the conflicting operation. Never make local backups, recovery copies, or copies of Git metadata.
 
-## Manage temporary files
+Require explicit permission and a specific target for each action that commits locally, creates or changes a remote, changes visibility, pushes, uploads, submits for review, publishes, deletes data, or rewrites history. Approval for one action doesn't authorize the next. Never force-push or use destructive cleanup. Inspect scripts for deployment or other side effects before running them.
 
-Use `tmp/` at the root of each repository by default. Reuse an equivalent project directory if one already serves this purpose. Keep original assets, receipts, final reports, and irreplaceable acceptance evidence out of temporary storage. The ban on local backups applies here too.
+Prioritize lost work, exposed credentials, missing recovery inputs, and unintended releases. Support findings with a path, an observed result, or a specific gap in the evidence. Distinguish verified, unverified, and inapplicable claims.
 
-- **Audit** the documented location and ignore rules without creating files or directories. An unused directory need not exist.
-- **During setup or remediation**, document the chosen path and cleanup rules in the applicable `AGENTS.md`. In Git repositories, add `/tmp/` to the root `.gitignore` or use the corresponding rule for the existing directory. Check for unrelated files before ignoring a path and keep working rules in place. Verify the rule with a sample path without writing a file.
-- **On first use**, create a separate subdirectory for each task, such as `tmp/<task>/`. Record how to reproduce its outputs.
-- **Before cleanup**, confirm that each output can be regenerated and that the user has explicitly authorized its deletion. A file's location, size, or age alone never justifies removing it.
+## Check the relevant areas
 
-## Make changes and verify them
+### 1. Development environment
 
-Address risks of data loss, credential exposure, lost work, failed recovery, and unintended releases first. Then tackle reproducibility and maintenance costs. Support each finding with a path, an observed result, or a clear description of missing evidence. Distinguish unverified items from those that do not apply, and explain why.
+Compare setup and startup instructions with runtime declarations, manifests, lockfiles, and CI. Keep the existing package manager, lockfile policy, and build tools. Avoid unrelated upgrades, extra layers, and duplicate tooling. Add a script only when existing tools cannot cover a recurring check. Make it safe by default and test it.
 
-In setup and remediation modes, edit existing guidance where contributors already look for it. Add a script only for a recurring check with a clear outcome that existing tools cannot provide. Make it safe to run by default and test its behavior. Avoid empty directories, boilerplate, scheduled jobs, and commands the project does not support.
+### 2. Version control and security
 
-Review the final diff and new files, verify affected links, and test both files that should be ignored and files that should remain visible. Run the relevant checks and confirm that pre-existing edits are intact. Follow project rules and user authorization for local commits. Include only reviewed changes from this task, then recheck the working tree.
+Check the default branch and commit conventions. Show how to review a focused diff, verify changes, commit only reviewed paths, and revert without rewriting history.
 
-## Report the outcome
+Keep the current hosting provider. For GitHub or another host, distinguish a configured remote from a verified repository. When relevant and accessible, use read-only queries to confirm visibility and compare branch tips. Tracking refs can be stale. Flag missing remotes or access limits. Recommend private visibility for new repositories. Explain what a fresh clone could miss, including unpushed commits, local edits, ignored or untracked inputs, and assets held elsewhere.
 
-Lead with the most important risks and what you accomplished. For a full review, cover the status, evidence, and next steps for all ten areas. Group related findings when that helps. State which checks ran, which you skipped, and why. For each repository, separate local commits, confirmed remote state, and decisions that still need the user. End a read-only audit with the report.
+Keep sanitized examples visible and private settings, credentials, and sensitive logs out of source control. Report risky locations without quoting secrets or credential-bearing URLs. If a leak is suspected, stop distribution and recommend investigation and rotation.
+
+### 3. Files and documentation
+
+Maintain one current entry point per purpose. Update it in place, specify when it changes, and check incoming links. When a plan closes, fold decisions into the working guidance and archive the plan with necessary evidence. Keep proposals, verified results, and releases distinct.
+
+Prevent unnecessary output going forward. Record only the project's chosen paths, retention rules, and exceptions. Leave old files in place and skip disk scans.
+
+- Generate exports on demand. Prefer to capture diagnostic screenshots, recordings, and traces only on failure or retry. Preserve required acceptance evidence. Use built-in project retention and rotation controls without changing shared global settings.
+- Reuse existing build, cache, and scratch locations. If no scratch location exists, create `tmp/<task>/` at the repository root only on first use. Record regeneration commands. Keep originals, persistent state, recovery inputs, receipts, final reports, and unique evidence separate. Flag misplaced items.
+- Check what a rule would hide before ignoring scratch files, dependencies, caches, private settings, or builds. In Git, add a missing project-level rule for the chosen scratch path, such as `/tmp/`, when authorized. Test both excluded paths and required assets or examples without creating files. Use `git check-ignore -v --no-index -- PATH` for the matching rule and `git ls-files -- PATH` for tracking. Ignore rules leave tracked files and history intact.
+- Identify who can remove each output and when. Verify reproducibility before any scratch cleanup. Age, size, location, ignore status, and reproducibility never grant permission. Avoid empty directories, scheduled jobs, monitors, and routine summary files.
+
+### 4. Quality and delivery
+
+Find the actual test, build, and release commands. In setup and remediation, run all required checks. Reuse results only when artifact identity, configuration, environment, and coverage match. Rerun affected checks when evidence is missing or stale.
+
+- For docs, review content, links, and diffs. For local logic, run focused tests. For shared code, cover affected callers. For cross-project changes, verify the integrations. For broad changes, run focused tests before the full suite.
+- Check actual package contents or the build input list independently of Git ignores. Verify that diagnostics and private files stay out while required assets and safe examples remain available.
+- Locate the version source, output destination, release permissions, and rollback procedure. Follow the project's release checks before release. Separate automated and simulated results from human, device, and platform evidence. Distinguish local builds, uploads, submissions, and published releases.
+
+### 5. Agent collaboration
+
+Prefer an existing README or contributor guide when it already serves the audience. Don't create a policy file just to complete a checklist. Use the root `AGENTS.md` for shared safeguards, entry points, and links to project-specific rules. Make the protections above easy to find there. Link to existing guidance on starting work, updating docs, running checks, permissions, and reporting. Read subproject instructions as needed. When resuming, verify current artifacts, revisions, and receipts before relying on an old summary.
+
+## Verify and report
+
+After edits, inspect the final diff and new files, confirm earlier edits survived, and recheck the working tree. Report risks in priority order with recommended fixes, actual changes, checks run or skipped and why, and decisions still needed. For a full review, account for each area briefly. Separate local commits from confirmed remote state per repository. For outputs left by this task, explain why they remain and when they can be removed.
