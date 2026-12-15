@@ -68,3 +68,5 @@ Prefer an existing README or contributor guide when it already serves the audien
 ## Verify and report
 
 After edits, inspect the final diff and new files, confirm earlier edits survived, and recheck the working tree. Report risks in priority order with recommended fixes, actual changes, checks run or skipped and why, and decisions still needed. For a full review, account for each area briefly. Separate local commits from confirmed remote state per repository. For outputs left by this task, explain why they remain and when they can be removed.
+
+**Created by [逆熵](https://github.com/ggx071629-sys)**

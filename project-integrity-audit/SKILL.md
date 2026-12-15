@@ -70,3 +70,5 @@ license: MIT
 - X5 不得升 Confirmed。
 - Full process completed ≠ Full coverage completed。
 - 覆盖闭合 ≠ 绿灯 ≠ 可发货。
+
+**Created by [逆熵](https://github.com/ggx071629-sys)**

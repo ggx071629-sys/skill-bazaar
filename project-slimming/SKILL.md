@@ -46,3 +46,5 @@ Immediately before acting, recheck identity, type, links, references, current us
 Run required project checks and repeat the baseline after each batch. Compare individual failures even when the exit code stays the same. If a new failure appears, a required behavior changes or evidence breaks down, stop dependent work. Preserve the failed state and report the impact. Rollback, commits, pushes and publication each require separate authorization.
 
 Lead with one sentence on what actually decreased. Distinguish estimates, immediate measurements and savings after a representative rerun. Include what stayed and why, gaps, the source of recurring growth and the smallest preventive step. If prevention is also authorized, adjust existing settings where possible and verify that change separately, including success and failure paths.
+
+**Created by [逆熵](https://github.com/ggx071629-sys)**
