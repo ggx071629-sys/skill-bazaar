@@ -1,5 +1,7 @@
 # 技术选型与决策记录 · Technology decisions
 
+**Created by [逆熵](https://github.com/ggx071629-sys)**
+
 [Skill Bazaar · 全部技能](https://github.com/ggx071629-sys/skill-bazaar) · [All skills](https://github.com/ggx071629-sys/skill-bazaar/blob/main/README.en.md) · [SKILL.md](./SKILL.md) · [MIT](./LICENSE)
 
 在选型讨论里分清硬约束、建议和已拍板的决定。给出当前团队、首版用户和部署条件，能更快缩小选项。

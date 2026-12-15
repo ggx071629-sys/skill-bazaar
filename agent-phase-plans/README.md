@@ -1,5 +1,7 @@
 # 分阶段计划与接续 · Phased plans and handoffs
 
+**Created by [逆熵](https://github.com/ggx071629-sys)**
+
 [Skill Bazaar · 全部技能](https://github.com/ggx071629-sys/skill-bazaar) · [All skills](https://github.com/ggx071629-sys/skill-bazaar/blob/main/README.en.md) · [SKILL.md](./SKILL.md) · [MIT](./LICENSE)
 
 适合已确认目标、需要多轮完成的工作。先提供方案位置、验收条件和本轮停止点，已有计划可直接接续。

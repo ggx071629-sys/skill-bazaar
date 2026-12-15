@@ -1,5 +1,7 @@
 # 工作流改动归因 · Workflow change diagnosis
 
+**Created by [逆熵](https://github.com/ggx071629-sys)**
+
 [Skill Bazaar · 全部技能](https://github.com/ggx071629-sys/skill-bazaar) · [All skills](https://github.com/ggx071629-sys/skill-bazaar/blob/main/README.en.md) · [SKILL.md](./SKILL.md) · [MIT](./LICENSE)
 
 流程调整后某个检查消失了，先找出两次实际执行的版本。带上前后运行记录、配置和结果，有助于区分规则变化与执行偏差。

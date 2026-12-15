@@ -1,5 +1,7 @@
 # 项目瘦身 · Project Slimming
 
+**Created by [逆熵](https://github.com/ggx071629-sys)**
+
 [Skill Bazaar 中文首页](https://github.com/ggx071629-sys/skill-bazaar) · [English Home](https://github.com/ggx071629-sys/skill-bazaar/blob/main/README.en.md) · [SKILL.md](./SKILL.md) · [MIT](./LICENSE)
 
 ## 安装 · Install

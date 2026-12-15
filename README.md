@@ -1,5 +1,7 @@
 # Skill Bazaar
 
+**Created by [逆熵](https://github.com/ggx071629-sys)**
+
 **中文** · [English](./README.en.md)
 
 [![GitHub stars](https://img.shields.io/github/stars/ggx071629-sys/skill-bazaar?style=flat&color=e6ad35)](https://github.com/ggx071629-sys/skill-bazaar)

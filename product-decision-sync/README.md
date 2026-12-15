@@ -1,5 +1,7 @@
 # 产品决策同步 · Product decision sync
 
+**Created by [逆熵](https://github.com/ggx071629-sys)**
+
 [Skill Bazaar · 全部技能](https://github.com/ggx071629-sys/skill-bazaar) · [All skills](https://github.com/ggx071629-sys/skill-bazaar/blob/main/README.en.md) · [SKILL.md](./SKILL.md) · [MIT](./LICENSE)
 
 一条已确认的产品决定，可能同时影响页面入口、状态表和验收用例。指定哪些文档可以改，以及哪些历史版本应保留。

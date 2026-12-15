@@ -1,5 +1,7 @@
 # 项目完整性审计 · Project integrity audit
 
+**Created by [逆熵](https://github.com/ggx071629-sys)**
+
 [Skill Bazaar · 全部技能](https://github.com/ggx071629-sys/skill-bazaar) · [All skills](https://github.com/ggx071629-sys/skill-bazaar/blob/main/README.en.md) · [SKILL.md](./SKILL.md) · [MIT](./LICENSE)
 
 想知道哪些行为有测试证据，哪些仍是盲区？可以审整个项目、只审一个领域，或仅汇总已有发现。全程只读。

@@ -1,5 +1,7 @@
 # 界面操作分支回归 · UI branch regression
 
+**Created by [逆熵](https://github.com/ggx071629-sys)**
+
 [Skill Bazaar · 全部技能](https://github.com/ggx071629-sys/skill-bazaar) · [All skills](https://github.com/ggx071629-sys/skill-bazaar/blob/main/README.en.md) · [SKILL.md](./SKILL.md) · [MIT](./LICENSE)
 
 给出可操作的测试页面、虚构数据和预期行为。需要能操作浏览器或应用的助手。无法观察的步骤应标为受阻。
