@@ -3,10 +3,10 @@
 [中文](./README.md) · **English**
 
 [![GitHub stars](https://img.shields.io/github/stars/ggx071629-sys/skill-bazaar?style=flat&color=e6ad35)](https://github.com/ggx071629-sys/skill-bazaar)
-[![7 skills](https://img.shields.io/badge/skills-7-0d7664)](https://github.com/ggx071629-sys/skill-bazaar)
+[![8 skills](https://img.shields.io/badge/skills-8-0d7664)](https://github.com/ggx071629-sys/skill-bazaar)
 [![MIT](https://img.shields.io/badge/license-MIT-3864a6)](./LICENSE)
 
-Seven independent engineering skills for Codex, Claude Code, Cursor and other coding agents. Use them to take over a repository, choose a stack or investigate a regression. Each one asks the agent to show its evidence and flag what it couldn't verify.
+Eight independent engineering skills for Codex, Claude Code, Cursor and other coding agents. Use them to take over a repository, choose a stack or investigate a regression. Each one asks the agent to show its evidence and flag what it couldn't verify.
 
 ## Try Project Governance
 
@@ -26,6 +26,10 @@ You can also ask for setup or a specific fix.
 
 > Use $project-governance to keep scratch files out of the package. Preserve required assets and sanitized examples. Limit the fix to packaging.
 
+To find out what's taking up space in an existing release, install [Project Slimming](./project-slimming/README.md) separately.
+
+> Use $project-slimming for a read-only review of our release package. Which diagnostic files actually shipped? List their paths, sizes and any uses we still need to confirm.
+
 To choose from the full collection, run `npx skills add ggx071629-sys/skill-bazaar`. Installation defaults to the current project. Add `-g` to install across projects. In other agents, use their skill picker or invocation syntax.
 
 ## Did Cancel restore the original value?
@@ -43,6 +47,7 @@ Each guide includes an install command, a prompt and an example of what to expec
 | Task and skill | What you get |
 | --- | --- |
 | [Project Governance `project-governance`](./project-governance/README.md) | Guidance on file locations and checks, a read-only review of missing inputs and local changes by default, or fixes you authorize |
+| [Project Slimming `project-slimming`](./project-slimming/README.md) | A read-only breakdown of costs, reasons to keep or change each item, and measured savings after approved changes and reruns |
 | [Audit project integrity](./project-integrity-audit/README.md) | A read-only account of coverage, blind spots and remaining risks |
 | [Choose a stack for v1](./tech-stack-selection/README.md) | Trade-offs, confirmed decisions and open questions |
 | [Split an approved spec into phases](./agent-phase-plans/README.md) | A master plan, phase checklists and a handoff point |

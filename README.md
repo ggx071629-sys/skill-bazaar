@@ -3,10 +3,10 @@
 **中文** · [English](./README.en.md)
 
 [![GitHub stars](https://img.shields.io/github/stars/ggx071629-sys/skill-bazaar?style=flat&color=e6ad35)](https://github.com/ggx071629-sys/skill-bazaar)
-[![7 skills](https://img.shields.io/badge/skills-7-0d7664)](https://github.com/ggx071629-sys/skill-bazaar)
+[![8 skills](https://img.shields.io/badge/skills-8-0d7664)](https://github.com/ggx071629-sys/skill-bazaar)
 [![MIT](https://img.shields.io/badge/license-MIT-3864a6)](./LICENSE)
 
-给 Codex、Claude Code 和 Cursor 等编程助手的 7 个独立技能。接手旧项目、做技术选型、排查回归时，让助手交代清楚查了什么、证据在哪、还有什么没验证。
+给 Codex、Claude Code 和 Cursor 等编程助手的 8 个独立技能。接手旧项目、做技术选型、排查回归时，让助手交代清楚查了什么、证据在哪、还有什么没验证。
 
 ## 项目治理示例
 
@@ -26,6 +26,10 @@ npx skills add ggx071629-sys/skill-bazaar --skill project-governance
 
 > 用 $project-governance 只修复打包时混入临时文件的问题，保留必要资源和脱敏示例。
 
+想先弄清已有发布包大在哪里，可以单独安装[项目瘦身](./project-slimming/README.md)。
+
+> 用 $project-slimming 只读检查现有发布包。哪些诊断文件真的打进去了？列出包内路径、占用和仍需确认的用途。
+
 想先浏览再选？运行 `npx skills add ggx071629-sys/skill-bazaar`。默认安装到当前项目，加 `-g` 可跨项目使用。其他助手可按各自的方式选择技能。
 
 ## 取消编辑后，旧值回来了吗？
@@ -43,6 +47,7 @@ npx skills add ggx071629-sys/skill-bazaar --skill project-governance
 | 任务与技能 | 你会拿到什么 |
 | --- | --- |
 | [项目治理 `project-governance`](./project-governance/README.md) | 明确文件去向和验证方法，默认只读排查克隆后缺失的输入和仅存本机的改动，按授权修复具体问题 |
+| [项目瘦身 `project-slimming`](./project-slimming/README.md) | 只读查明开销，列出可精简项和保留理由，按授权分批执行，复测重跑后还能省多少 |
 | [审计项目，找出未覆盖的地方](./project-integrity-audit/README.md) | 只读审计报告，区分已查、未查和残留风险 |
 | [决定首版技术路线](./tech-stack-selection/README.md) | 方案取舍、已定事项和待验证问题 |
 | [把已确认的需求拆成多阶段任务](./agent-phase-plans/README.md) | 主计划、分阶段清单和下一次接手的位置 |

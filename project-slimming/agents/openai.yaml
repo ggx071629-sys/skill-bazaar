@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Slimming"
+  short_description: "Find project waste and measure what cleanup saves"
+  default_prompt: "Use $project-slimming to investigate why this workspace is so large. Keep it read-only and show what takes up space, what needs to stay, and what you could verify."
