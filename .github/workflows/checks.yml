@@ -3,31 +3,43 @@ name: Skill Bazaar checks
 on:
   push:
     branches: ['**']
+  schedule:
+    - cron: '51 4,10,16,22 * * *'
   workflow_dispatch:
     inputs:
       base_sha:
-        description: Full main SHA before the release to verify
-        required: true
+        description: Full pre-release main SHA (leave blank to retry pending listings only)
         type: string
+      market_only:
+        description: Skip installation for the selected release
+        type: boolean
+        default: false
 
 permissions:
   contents: read
+  actions: read
+
+concurrency: skill-bazaar-checks-${{ github.ref }}
 
 jobs:
   verify:
-    if: github.event.deleted != true
+    if: >-
+      github.event.deleted != true &&
+      (github.event_name != 'schedule' || github.repository == 'ggx071629-sys/skill-bazaar')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
       BASE_SHA: ${{ inputs.base_sha || github.event.before }}
+      MARKET_ONLY: ${{ github.event_name == 'schedule' || inputs.market_only || (github.event_name == 'workflow_dispatch' && !inputs.base_sha) }}
       DISABLE_TELEMETRY: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
+          fetch-depth: ${{ env.BASE_SHA && '0' || '1' }}
           persist-credentials: false
 
       - name: Check repository and detect skill changes
+        if: env.MARKET_ONLY != 'true'
         id: changes
         shell: bash
         run: |
@@ -54,17 +66,48 @@ jobs:
         if: steps.changes.outputs.skills == 'true'
         run: npx --yes skills@1.11.0 add . --list
 
-      - name: Verify published main, installed files and Skills.sh
+      - name: Load pending Skills.sh listings
+        id: pending
         if: >-
           github.repository == 'ggx071629-sys/skill-bazaar' &&
           github.ref == 'refs/heads/main' &&
           env.BASE_SHA != '0000000000000000000000000000000000000000'
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=skills-sh-pending&per_page=100" \
+            --jq '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main" and
+              .workflow_run.repository_id == .workflow_run.head_repository_id)] | max_by(.id).id // empty')
+          if [[ -n "$artifact" ]]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$RUNNER_TEMP/pending.zip"
+            unzip -p "$RUNNER_TEMP/pending.zip" pending.json > "$RUNNER_TEMP/previous.json"
+          fi
+
+      - name: Verify published main and check Skills.sh
+        id: release
+        if: steps.pending.outcome == 'success'
+        env:
+          MARKET_DIR: ${{ runner.temp }}
+        shell: bash
+        run: |
+          args=()
+          if [[ -n "$BASE_SHA" ]]; then args+=("$BASE_SHA"); fi
+          if [[ "$MARKET_ONLY" == true ]]; then args+=(--market-only); fi
           status=0
-          ruby scripts/check_release.rb "$BASE_SHA" || status=$?
+          ruby scripts/check_release.rb "${args[@]}" || status=$?
+          if [[ -f "$MARKET_DIR/pending.json" ]]; then echo "save=true" >> "$GITHUB_OUTPUT"; fi
           if [[ "$status" == 2 ]]; then
             echo "::warning::GitHub is published. Check the Skills.sh results above for pending or unverified listings."
           else
             exit "$status"
           fi
+
+      - name: Save changed Skills.sh retry list
+        if: ${{ !cancelled() && steps.release.outputs.save == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: skills-sh-pending
+          path: ${{ runner.temp }}/pending.json
+          retention-days: 7
+          if-no-files-found: error

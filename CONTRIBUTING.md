@@ -96,8 +96,16 @@ The online check runs separately from local checks. It verifies the GitHub defau
 
 The checker uses curl to inspect each Skills.sh listing, install command and byline link. It compares the public download of `SKILL.md` byte for byte with the commit. If the byline is folded, expand **Show more** to verify it. To recheck the market later, run `ruby scripts/check_release.rb BASE_SHA --market-only`. No new push or install is needed.
 
+Actions 每 6 小时只复查 `main` 上待同步或未能确认的技能。清单为空时跳过市场请求，不重复安装。清单有变化时保存为 `skills-sh-pending`，保留 7 天。每个技能按 `SKILL.md` 版本独立计时。同步成功即移出清单，满 72 小时仍未确认则报错并停止重试该版本，需人工核对。
+
+Every six hours, Actions retries only pending or unverified listings on `main`. It skips installation and makes no market requests when the list is empty. Actions saves the list as `skills-sh-pending` only when it changes and keeps it for seven days. Each manifest has its own timer. A successful check clears the entry. If a listing is still unconfirmed after 72 hours, the run fails and retries stop for that version pending manual review.
+
+手动复查时，在 Actions 选择 `main`，留空 `base_sha` 即可复查待处理项。要补查指定发布范围，填写发布前的 SHA 并勾选 `market_only`。
+
+To retry pending listings now, run the workflow on `main` with `base_sha` blank. To check a release without reinstalling, enter the pre-release SHA and select `market_only`.
+
 | 退出码 · Exit | 处理方式 · Action |
 | --- | --- |
 | 0 | 所选检查通过或无对应变更。Selected checks passed or did not apply. |
-| 1 | 参数、远端版本或安装检查失败，先核对原因。Check the arguments, GitHub revision or installation before claiming success. |
+| 1 | 参数、远端版本或安装检查失败，或市场复查超时。Check the arguments, GitHub revision, installation or overdue listing. |
 | 2 | GitHub 已发布，市场待同步（`PENDING`）、无法确认（`UNVERIFIED`）或需核对旧条目（`REVIEW`）。GitHub is published. Report stale snapshots, unverified pages or removed listings separately. |

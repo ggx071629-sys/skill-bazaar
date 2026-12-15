@@ -111,34 +111,71 @@ rescue StandardError => e
   false
 end
 
-def run(args)
-  market_only = args.delete("--market-only")
-  abort "Usage: ruby scripts/check_release.rb BASE_SHA [--market-only]" unless
-    args.size == 1 && args.first.match?(/\A[0-9a-f]{7,40}\z/i)
-  base = git("rev-parse", "--verify", "#{args.first}^{commit}").strip
-  head = git("rev-parse", "HEAD").strip
-  abort "Expected the pre-push main SHA" unless base != head && git("merge-base", base, head).strip == base
+def check_listings(names, head, pending, now = Time.now.to_i)
+  status = 0
+  names.each do |name|
+    previous = pending.delete(name)
+    next if market(name, head)
+
+    # A new manifest starts a new wait. Unrelated pushes must not reset the clock.
+    blob = git("rev-parse", "#{head}:#{name}/SKILL.md").strip
+    since = previous && previous["blob"] == blob ? previous.fetch("since") : now
+    if now - since >= 72 * 3600
+      warn "::error::Skills.sh still unconfirmed after 72 hours for #{name}. Review the listing manually."
+      status = 1
+    else
+      pending[name] = { "blob" => blob, "since" => since }
+      status = 2 if status.zero?
+    end
+  end
+  status
+end
+
+def verify_main(head)
   remote = git("ls-remote", "--symref", "https://github.com/#{REPO}.git", "HEAD", "refs/heads/main")
   refs = remote.lines.map(&:chomp)
   unless refs.include?("ref: refs/heads/main\tHEAD") && refs.include?("#{head}\trefs/heads/main")
     abort "Remote main or default branch differs, expected #{head}"
   end
   puts "GITHUB OK #{REPO} main #{head}"
-  removed = skills_at(base) - skills_at(head)
-  removed.each { |name| puts "REVIEW removed listing: https://skills.sh/#{REPO}/#{name}" }
-  names = changed_skills(base, head)
-  if names.empty?
-    puts "SKIP no changed skills to install or inspect"
-    return removed.empty? ? 0 : 2
+end
+
+def run(args)
+  market_only = args.delete("--market-only")
+  dir = ENV["MARKET_DIR"]
+  retry_pending = market_only && args.empty? && !dir.nil?
+  abort "Usage: ruby scripts/check_release.rb BASE_SHA [--market-only]" unless
+    retry_pending || (args.size == 1 && args.first.match?(/\A[0-9a-f]{7,40}\z/i))
+
+  previous = File.join(dir, "previous.json") if dir
+  saved = previous && File.file?(previous) ? JSON.parse(File.read(previous)) : {}
+  head = git("rev-parse", "HEAD").strip
+  current = skills_at(head)
+  pending = saved.select { |name, _| current.include?(name) }
+  removed = []
+  if retry_pending
+    names = pending.keys
+  else
+    base = git("rev-parse", "--verify", "#{args.first}^{commit}").strip
+    abort "Expected the pre-push main SHA" unless base != head && git("merge-base", base, head).strip == base
+    removed = skills_at(base) - current
+    names = changed_skills(base, head)
   end
+  verify_main(head) unless retry_pending && names.empty?
+  removed.each { |name| puts "REVIEW removed listing: https://skills.sh/#{REPO}/#{name}" }
   abort "Invalid skill name" unless names.all? { |name| name.match?(/\A[a-z0-9][a-z0-9-]*\z/) }
-  if market_only
+  if names.empty?
+    puts retry_pending ? "SKIP no pending Skills.sh listings" : "SKIP no changed skills to install or inspect"
+  elsif market_only
     puts "SKIP install (--market-only)"
   else
     install(names, base, head)
   end
-  results = names.map { |name| market(name, head) }
-  results.all? && removed.empty? ? 0 : 2
+  status = check_listings(names, head, pending)
+  if dir && pending != saved
+    File.write(File.join(dir, "pending.json"), JSON.generate(pending))
+  end
+  status.zero? && !removed.empty? ? 2 : status
 end
 
 if $PROGRAM_NAME == __FILE__
