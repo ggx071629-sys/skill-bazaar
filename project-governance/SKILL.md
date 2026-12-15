@@ -10,7 +10,7 @@ Help the next contributor find where work belongs, how to verify it, and which d
 
 ## Choose the task
 
-Choose a mode from the action requested. Stay within the named topics and directories. Cover all five areas only for a full governance request. A coverage audit, disk inventory, or historical cleanup is a separate task.
+Choose a mode from the action requested. Stay within the named topics and directories. Cover all five areas only for a full governance request. A comprehensive test coverage audit, disk inventory, or historical cleanup is a separate task.
 
 - **Audit** by default, including a bare invocation, a handoff review, or a request for a plan. Report in chat. If the user explicitly requests a file, write only that report. Otherwise leave all files untouched. Never change the index or refs during an audit. Skip installs and commands that write caches or build outputs. Stop after the plan if the user wants to review it first.
 - **Set up** the minimum a new contributor needs to start and check their work. Initialize Git only on explicit request, at a confirmed root outside any managing repository.
@@ -60,6 +60,15 @@ Find the actual test, build, and release commands. In setup and remediation, run
 - For docs, review content, links, and diffs. For local logic, run focused tests. For shared code, cover affected callers. For cross-project changes, verify the integrations. For broad changes, run focused tests before the full suite.
 - Check actual package contents or the build input list independently of Git ignores. Verify that diagnostics and private files stay out while required assets and safe examples remain available.
 - Locate the version source, output destination, release permissions, and rollback procedure. Follow the project's release checks before release. Separate automated and simulated results from human, device, and platform evidence. Distinguish local builds, uploads, submissions, and published releases.
+
+When reviewing test maintenance, sample relevant changes.
+
+- Check how contributors revisit assertions and baselines when behavior, APIs, configuration, or release targets change. Compare observable results with requirements to distinguish regressions from stale expectations, brittle tests, and environment failures. Leave ambiguous expectations unchanged pending clarification.
+- Trace a regression test through discovery, filters, and command arguments. Follow CI and release workflows to compare required groups, platforms, and modes with what actually ran. Separate static findings from run results.
+- For separate checks, find the trigger, command, environment, and inputs. Use the project's baseline to decide which checks were due and flag missing results. Distinguish manual checks and historical comparisons from automated tests. Trace helpers and fixtures to their callers.
+- Look for coverage lost through moves, removals, exclusions, skips, weaker assertions, or changes to thresholds, baselines, or platforms. Check the rationale, replacement coverage, and when temporary exceptions end. Never report a full pass if required checks were missed, interrupted, or skipped.
+
+During setup, explain test updates, discovery, and triggers in existing contributor guidance. When authorized to fix an omission, start with the smallest change to the existing group, runner, or instructions. Where practical, show the regression test failing before the fix and passing afterward. Verify that all previously required tests still run and pass. Add a lightweight check only for recurring omissions that built-in discovery, listing, or configuration checks miss. Test it against omissions and valid exceptions.
 
 ### 5. Agent collaboration
 

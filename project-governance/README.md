@@ -41,6 +41,20 @@ npx skills add ggx071629-sys/skill-bazaar --skill project-governance
 - **按风险排序的发现**。例如 README 第 2 步要求复制 `.env.example`，本机有这个文件，`git ls-files -- .env.example` 却没有输出。交接前应核对忽略规则，准备可纳入版本控制的脱敏模板。
 - **验证结果和待决定事项**。分开说明本地改动、已核实的远端版本和未验证项。提交、推送、发布、删除等操作都要分别明确授权和目标。
 
+### 交接时怎么查测试有没有跟上
+
+只问测试维护，就只查相关变更、用例和执行入口，不会顺带治理全仓或做全面覆盖率审计。比如，拉取请求的快速检查通过了，发布命令却可能漏掉新加的退款用例，或只跑了桌面端。检查会区分配置里写了什么、实际跑了什么，以及哪些专项满足了触发条件却还缺结果。
+
+判断断言是否过时，要看已确认的需求。比如按钮改名获批，金额却不该变，就要分开处理旧文案断言和金额回归。初始化时沿用项目已有的测试发现机制和贡献指南，够用就不另建清单。
+
+**只读检查**
+
+> 用 $project-governance 只读核对近期新增的回归测试能否被发布流程执行，指出证据和无法确认的部分。
+
+**定向整改**
+
+> 用 $project-governance 只修复已确认的测试漏跑问题。复用现有运行器，证明修复前后的执行范围，保留其他改动。
+
 ### 临时文件怎么管
 
 只读检查会核对临时目录和 Git 忽略规则，无需创建目录或测试文件。默认使用仓库根目录的 `tmp/`，已有同用途目录就沿用。首次使用时按任务创建子目录（如 `tmp/<task>/`），并记录重建步骤。
@@ -81,6 +95,20 @@ Use `$project-governance` in Codex, or `/project-governance` (or name the skill 
 
 - **Findings ranked by risk.** Suppose step 2 of the README says to copy `.env.example`. The file exists locally, but `git ls-files -- .env.example` returns nothing. Check the ignore rules and prepare a sanitized template for version control before handoff.
 - **Results and open decisions.** The review separates local changes from verified remote revisions and flags what remains unverified. Commits, pushes, releases, and deletions each need explicit approval and a specific target.
+
+### Checking whether tests have kept up
+
+A test maintenance review stays focused on the relevant changes, tests, and commands. A full repository review or coverage audit is a separate task. For example, a quick pull request check can pass while the release command misses a new refund test or runs only on desktop. The review distinguishes what's configured from what actually ran and flags any checks that were due but have no recorded result.
+
+Approved requirements determine which assertions need updating. If a button label was meant to change but the amount was supposed to stay the same, the old label assertion is stale and the amount change is a regression. During setup, keep the project's existing test discovery and contributor guidance if they already work. There's no need for a second list of tests.
+
+**Read-only review**
+
+> Use $project-governance to check whether the release workflow picks up recent regression tests. Keep the review read-only, cite the evidence, and flag anything you can't verify.
+
+**Targeted fix**
+
+> Use $project-governance to fix only confirmed gaps in test execution. Reuse the existing runner, show which tests ran before and after the fix, and preserve unrelated changes.
 
 ### How temporary files are handled
 
