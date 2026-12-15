@@ -1,4 +1,4 @@
 interface:
   display_name: "Project Governance"
   short_description: "Set up, audit, or improve how a project is maintained"
-  default_prompt: "Use $project-governance to run a read-only audit of this project and rank the findings by risk, with evidence and recommended fixes."
+  default_prompt: "Use $project-governance to run a read-only audit of this project. Include temporary storage and ignore rules. Rank findings by risk and give evidence and recommended fixes."

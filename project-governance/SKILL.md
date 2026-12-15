@@ -31,13 +31,22 @@ Stay within the requested directories and topics. Cover all ten areas for a full
 | Git | Confirm repository boundaries, the default branch, working tree state, and commit conventions. Explain how to check the starting state, review a focused diff, verify changes, commit selected files, and undo a change without rewriting history. |
 | GitHub | Distinguish the configured remote from the repository it points to. Check visibility and compare branch tips through a trusted read-only interface when in scope. Recommend private visibility for new repositories. Report missing remotes or access limits explicitly. |
 | Documentation | Use the existing entry point. A README may be enough for a small project. Specify which changes require documentation updates, when to archive completed plans, and how to verify incoming links. Preserve historical evidence and distinguish plans, verified results, and releases. |
-| Temporary files | Identify where generated files belong, how to recreate them, who can remove them, and when. List only reproducible outputs as cleanup candidates. Protect originals, receipts, and unique evidence. A file's path, size, or age alone cannot establish that it is safe to delete. |
+| Temporary files | Check where reproducible scratch files belong, how to regenerate them, and who may remove them and when. Flag any originals, receipts, final reports, or unique evidence stored there. |
 | Ignore rules | Check build outputs, dependencies, caches, private settings, and examples intended for version control. Run `git check-ignore -v --no-index -- PATH` to identify the matching rule and `git ls-files -- PATH` to check whether Git tracks the file. Adding an ignore rule leaves the index and history intact. |
 | Sensitive information | Check how the project separates private settings, examples, credentials, and logs. Report affected locations and risks without exposing secrets, tokens, or credentials embedded in URLs. If you suspect a leak, stop further distribution and recommend investigation and credential rotation. |
 | Dependencies and environment | Compare manifests, lockfiles, runtime declarations, and CI against the documented setup and startup steps. Reuse the package manager and respect the project's lockfile policy for libraries or applications. Avoid unrelated upgrades and unnecessary dependencies. |
 | Testing and acceptance | Identify the actual commands for focused tests, full suites, and release checks. Match coverage to risk. For documentation alone, review content, links, and diffs. For broad changes, run focused checks before the full suite. Preserve required checks and report automation, human review, device tests, and external platform results separately. |
 | Builds and releases | Locate the version source, build commands, artifact destinations, release permissions, and rollback procedure. Distinguish a local build from a push or a published release. Inspect scripts for deployment side effects before running them. |
 | Agent instructions | In the applicable `AGENTS.md`, describe how to start work, update related docs, run checks, handle commits and permissions, and report results. Include the rules against local backups, the duty to preserve existing edits, and the need for authorization before remote changes. Link to existing rules where possible and retain project-specific requirements. |
+
+## Manage temporary files
+
+Use `tmp/` at the root of each repository by default. Reuse an equivalent project directory if one already serves this purpose. Keep original assets, receipts, final reports, and irreplaceable acceptance evidence out of temporary storage. The ban on local backups applies here too.
+
+- **Audit** the documented location and ignore rules without creating files or directories. An unused directory need not exist.
+- **During setup or remediation**, document the chosen path and cleanup rules in the applicable `AGENTS.md`. In Git repositories, add `/tmp/` to the root `.gitignore` or use the corresponding rule for the existing directory. Check for unrelated files before ignoring a path and keep working rules in place. Verify the rule with a sample path without writing a file.
+- **On first use**, create a separate subdirectory for each task, such as `tmp/<task>/`. Record how to reproduce its outputs.
+- **Before cleanup**, confirm that each output can be regenerated and that the user has explicitly authorized its deletion. A file's location, size, or age alone never justifies removing it.
 
 ## Make changes and verify them
 
